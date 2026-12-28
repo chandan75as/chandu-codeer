@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#1E7CE0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Baharagora Market"/>
+<link rel="icon" type="image/png" href="https://iili.io/oIW0Ilj.png"/>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin/>
+<link rel="preconnect" href="https://iili.io" crossorigin/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
+<title>Baharagora Market - Online Grocery, Food &amp; Local Store Delivery</title>
+<meta name="description" content="Baharagora Market par Baharagora, East Singhbhum (Jharkhand 832101) ki local dukaanon se grocery, khana, bakery, medicine aur daily needs seedhe online order karein." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://baharagora-market.onrender.com/" />
+<meta name="google-site-verification" content="uPH_pWgTnYdaZMq67vu4a7yi0ZCO8Bqe5OGCi9yK1gE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Baharagora Market" />
+<meta property="og:title" content="Baharagora Market - Baharagora Local Online Delivery" />
+<meta property="og:description" content="Baharagora (832101) ki apni local dukaanon se grocery, hotel food, aur daily needs ghar baithe mangwayein." />
+<meta property="og:url" content="https://baharagora-market.onrender.com/" />
+<meta property="og:image" content="https://iili.io/oIW0Ilj.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Baharagora Market",
+  "alternateName": ["BG Market", "Baharagora Online Market", "Baharagora Online Stores"],
+  "url": "https://baharagora-market.onrender.com/"
+}
+</script>
+<style>
+:root{
+  --sky1:#1E7CE0;--sky2:#4AA6F8;--sky-d:#1254A0;--skyl:#EBF5FF;
+  --grn:#3DB868;--grnd:#2E9E55;--grn-d:#1C7239;--grnl:#EAF9EF;
+  --goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;
+  --sh:0 6px 16px rgba(30,124,224,.08);--sh2:0 10px 26px rgba(30,124,224,.14);
+  --ease-3d:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:calc(90px + env(safe-area-inset-bottom));overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,a.abtn,a.vall-link,a.ff-cta,a.nbtn{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+
+/* Header */
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(145deg,#186FD0 0%,#2486EC 55%,#4AA6F8 100%);color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 10px 26px rgba(30,124,224,.24),inset 0 -1px 0 rgba(255,255,255,.2)}
+.hdi{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:11px}
+@media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:2px 10px;gap:20px}}
+.br{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bl{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{height:48px;width:48px;border-radius:50%;background:var(--w);border:2px solid rgba(255,255,255,.92);overflow:hidden;flex-shrink:0;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 4px 0 rgba(12,62,122,.34),0 8px 16px rgba(15,23,42,.18);transition:transform .16s var(--ease-3d),box-shadow .16s ease}
+.logo:active{transform:translateY(3px);box-shadow:inset 0 2px 3px rgba(255,255,255,.7),0 1px 0 rgba(12,62,122,.34),0 3px 8px rgba(15,23,42,.15)}
+.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.bt{font-size:19.5px;font-weight:800;line-height:1.15;text-shadow:0 1px 2px rgba(15,23,42,.16)}
+.bsub{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92)}
+
+/* 3D Premium Auth Buttons */
+.abtn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.14) 100%);border:1.5px solid rgba(255,255,255,.55);color:var(--w);font-size:12px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;max-width:190px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.52),0 4px 0 rgba(13,67,134,.42),0 7px 14px rgba(15,23,42,.16);transition:transform .15s var(--ease-3d),box-shadow .15s ease,filter .15s ease}
+.abtn:active{transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 1px 0 rgba(13,67,134,.42),0 2px 6px rgba(15,23,42,.14)}
+.abtn.in{background:linear-gradient(180deg,#FFFFFF 0%,#EFF6FF 100%);border-color:#FFFFFF;color:var(--sky1);padding:5px 12px 5px 6px;box-shadow:inset 0 1.5px 0 #FFFFFF,0 4px 0 #B3CEEE,0 8px 16px rgba(15,23,42,.18)}
+.abtn.in:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 #B3CEEE,0 3px 8px rgba(15,23,42,.15)}
+@media(hover:hover){.abtn:hover{filter:brightness(1.04);transform:translateY(-1px)}.abtn:active{transform:translateY(3px)}}
+.uavt{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--sky1);flex-shrink:0;box-shadow:0 2px 4px rgba(30,124,224,.22)}
+.utxt{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:860px){.mo{display:none}}
+.do{display:none}@media(min-width:860px){.do{display:flex}}
+
+/* Search Bar */
+.sb{display:flex;align-items:center;background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:0 12px;height:46px;width:100%;box-shadow:inset 0 2px 5px rgba(15,23,42,.06),0 4px 0 rgba(13,67,134,.2),0 8px 18px rgba(15,23,42,.12)}
+@media(min-width:860px){.sb{max-width:500px;height:46px}}
+.sinp{width:100%;border:none;outline:none;font-size:15px;color:var(--txt);margin-left:9px;background:transparent}
+.clr{background:linear-gradient(180deg,#F1F5F9 0%,#E2E8F0 100%);border:1px solid #CBD5E1;color:#334155;width:25px;height:25px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:11px;font-weight:800;flex-shrink:0;box-shadow:inset 0 1px 0 #FFFFFF,0 3px 0 #BAC6D6,0 4px 8px rgba(15,23,42,.1);transition:transform .14s var(--ease-3d),box-shadow .14s ease}
+.clr.v{display:flex}
+.clr:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 #BAC6D6}
+
+.ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
+
+/* Install Banner + 3D Install CTA */
+.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,#FFFFFF 0%,#F8FBFF 100%);border:1.5px solid #BFDBFE;border-radius:18px;padding:10px 12px 13px;margin-bottom:15px;box-shadow:inset 0 1.5px 0 #FFFFFF,0 4px 0 #D6E6FB,0 8px 18px rgba(30,124,224,.1)}
+.inst-card.v{display:flex}
+.inst-l{display:flex;align-items:center;gap:10px;min-width:0}
+.inst-ico{width:44px;height:44px;border-radius:12px;overflow:hidden;border:1px solid var(--skyl);flex-shrink:0;box-shadow:0 3px 8px rgba(30,124,224,.16)}
+.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-btn{position:relative;overflow:hidden;background:linear-gradient(180deg,#52AEFF 0%,#1E7CE0 55%,#186BC7 100%);color:var(--w);border:none;padding:9px 14px;border-radius:11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.52),0 4px 0 var(--sky-d),0 8px 16px rgba(30,124,224,.28);transition:transform .14s var(--ease-3d),box-shadow .14s ease,filter .14s ease}
+.inst-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.26) 45%,transparent 65%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+.inst-btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 var(--sky-d),0 3px 8px rgba(30,124,224,.22)}
+.inst-x{width:30px;height:30px;border-radius:50%;border:1px solid #E2E8F0;background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);color:#475569;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1.5px 0 #FFFFFF,0 3px 0 #CBD5E1,0 4px 8px rgba(15,23,42,.08);transition:transform .14s var(--ease-3d),box-shadow .14s ease}
+.inst-x:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 #CBD5E1}
+@media(hover:hover){.inst-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.inst-btn:hover::after{transform:translateX(120%)}.inst-btn:active{transform:translateY(3px)}}
+
+/* Banner Slider */
+.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 5px 0 rgba(18,84,160,.2),var(--sh2);margin-bottom:17px;background:linear-gradient(135deg,var(--sky1),var(--sky2));aspect-ratio:16/9;max-height:380px;width:100%;display:none;touch-action:pan-y}
+.bw.v{display:block}
+.btr{display:flex;height:100%;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+.bsl{min-width:100%;height:100%;position:relative;color:var(--w);display:block;background:linear-gradient(135deg,#1A73D9 0%,#4AA6F8 100%)}
+.bsl img.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bsl-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.04) 38%,rgba(15,23,42,.82) 100%);padding:15px 18px 20px;display:flex;flex-direction:column;justify-content:flex-end}
+.btag{display:inline-block;width:fit-content;font-size:10px;font-weight:800;padding:3px 9px;border-radius:6px;background:linear-gradient(180deg,#3B95F5 0%,#1A70D0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(15,23,42,.3);margin-bottom:5px}
+.btt{font-size:17px;font-weight:800;line-height:1.2}
+.bdsc{font-size:12px;color:rgba(255,255,255,.92);margin-top:2px}
+
+/* 3D Banner Arrows & Dots */
+.ban-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.72);background:linear-gradient(180deg,rgba(30,41,59,.62) 0%,rgba(15,23,42,.78) 100%);backdrop-filter:blur(6px);color:#FFF;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:12;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 4px 0 rgba(2,6,23,.55),0 7px 14px rgba(2,6,23,.32);transition:transform .14s var(--ease-3d),box-shadow .14s ease,background .15s}
+.ban-arrow.v{display:flex}
+.ban-arrow:active{transform:translateY(calc(-50% + 3px));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 rgba(2,6,23,.55),0 3px 6px rgba(2,6,23,.25)}
+.ban-arrow.prev{left:10px}
+.ban-arrow.next{right:10px}
+@media(min-width:640px){.ban-arrow{width:40px;height:40px}.ban-arrow.prev{left:14px}.ban-arrow.next{right:14px}}
+.dots{position:absolute;bottom:10px;right:14px;display:flex;align-items:center;gap:6px;z-index:10}
+.dot{position:relative;width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.65);border:none;cursor:pointer;box-shadow:0 2px 0 rgba(15,23,42,.4);transition:width .2s ease,background .2s ease,transform .12s ease}
+.dot::before{content:"";position:absolute;inset:-8px -4px}
+.dot.a{width:22px;background:linear-gradient(180deg,#FFFFFF 0%,#DBEAFE 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 2px 0 rgba(15,23,42,.45),0 0 8px rgba(255,255,255,.55)}
+
+/* 3D Category Pills */
+.cats{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;margin-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;padding:8px 15px;border-radius:999px;background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);border:1.5px solid #DCE6F2;color:var(--txt);font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:inset 0 1.5px 0 #FFFFFF,0 4px 0 #CBD5E1,0 6px 12px rgba(15,23,42,.06);transition:transform .14s var(--ease-3d),box-shadow .14s ease,background .15s ease,color .15s ease}
+.pill:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 #CBD5E1,0 2px 4px rgba(15,23,42,.05)}
+.pill.a{background:linear-gradient(180deg,#52AEFF 0%,#1E7CE0 58%,#1667C0 100%);color:var(--w);border-color:#2F8DEF;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 4px 0 var(--sky-d),0 8px 16px rgba(30,124,224,.28)}
+.pill.a:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 var(--sky-d),0 3px 6px rgba(30,124,224,.2)}
+@media(hover:hover){.pill:hover{transform:translateY(-1px)}.pill:active{transform:translateY(3px)}}
+
+/* Section Headers & 3D View All Button */
+.shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;padding:8px 12px;background:linear-gradient(180deg,#FFFFFF 0%,#F8FBFF 100%);border:1px solid var(--bd);border-left:4px solid var(--sky1);border-radius:14px;box-shadow:0 3px 0 #E2ECF7,var(--sh)}
+.stt{font-size:15.5px;font-weight:800;line-height:1.25}
+.scnt,.vall-link{display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--sky1);background:linear-gradient(180deg,#F5FAFF 0%,#DCEEFF 100%);border:1px solid #BFDBFE;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 1.5px 0 #FFFFFF,0 3px 0 #A7CAEF,0 4px 8px rgba(30,124,224,.1);transition:transform .14s var(--ease-3d),box-shadow .14s ease}
+a.vall-link:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 #A7CAEF}
+@media(hover:hover){a.vall-link:hover{transform:translateY(-1px)}a.vall-link:active{transform:translateY(2px)}}
+
+/* Store Tiles */
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+@media(min-width:640px){.sg4{gap:14px}}
+.stile{background:var(--w);border:1px solid #DDE7F3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 0 #DCE6F2,0 8px 16px rgba(30,124,224,.08);transition:transform .14s var(--ease-3d),box-shadow .14s ease}
+.stile:active{transform:translateY(3px);box-shadow:0 1px 0 #DCE6F2,0 3px 8px rgba(30,124,224,.08)}
+.spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+@media(min-width:768px){.spic{aspect-ratio:16/10}}
+.spic svg{width:54%;height:54%}
+.spic img{width:100%;height:100%;object-fit:cover;display:block}
+.sbod{padding:7px 6px 9px;text-align:center}
+.snm{font-size:11px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stm{font-size:9.5px;font-weight:700;color:var(--sky1);margin-top:2px;display:block}
+
+/* Products Grid + 3D Add & Stepper Buttons */
+.psec{margin-bottom:22px;display:none}
+.psec.v{display:block}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+.pcard{background:var(--w);border:1px solid #DDE7F3;border-radius:18px;padding:10px 10px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 0 #DCE6F2,var(--sh)}
+.pstag{font-size:10.5px;font-weight:800;color:var(--sky1);margin-bottom:3px}
+.pnm{font-size:13.5px;font-weight:700;line-height:1.3}
+.pun{font-size:11.5px;color:var(--mut);margin-bottom:9px}
+.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ppr{font-size:14px;font-weight:800}
+.bbdg{font-size:9.5px;font-weight:700;color:#B45309;background:var(--goldl);padding:2px 6px;border-radius:5px;display:inline-block;margin-top:2px}
+.addb{background:linear-gradient(180deg,#52D480 0%,#33AE5F 60%,#29964F 100%);color:var(--w);border:none;font-size:12px;font-weight:800;padding:8px 13px;border-radius:11px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 4px 0 var(--grn-d),0 7px 14px rgba(46,158,85,.26);transition:transform .13s var(--ease-3d),box-shadow .13s ease,filter .13s ease}
+.addb:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 var(--grn-d),0 2px 6px rgba(46,158,85,.2)}
+.qtyc{display:inline-flex;align-items:center;background:linear-gradient(180deg,#3CB367 0%,#268C4A 100%);color:var(--w);border-radius:11px;overflow:hidden;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),0 4px 0 #185F31,0 7px 14px rgba(38,140,74,.24)}
+.qtyb{background:transparent;border:none;color:var(--w);font-size:16px;font-weight:800;width:28px;height:31px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s ease,transform .1s ease}
+.qtyb:active{background:rgba(0,0,0,.16);transform:scale(.9)}
+.qtyv{font-size:12.5px;font-weight:800;padding:0 5px;min-width:18px;text-align:center}
+
+.emp{text-align:center;padding:36px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut);display:none}
+.emp.v{display:block}
+.seo-box{margin-top:22px;background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;color:#475569;font-size:12.5px;line-height:1.6;box-shadow:0 3px 0 #E2ECF7,var(--sh)}
+.seo-box h1{font-size:16px;font-weight:800;color:var(--txt);margin-bottom:5px}
+
+/* Bottom Navigation with 3D Active Tab */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #DCE6F2;box-shadow:0 -6px 22px rgba(30,124,224,.1);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.nbtn{position:relative;border-radius:13px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700;transition:transform .14s var(--ease-3d),box-shadow .14s ease,background .14s ease}
+.nbtn:active{transform:translateY(2px)}
+.nbtn.a{color:var(--sky1);background:linear-gradient(180deg,#F5FAFF 0%,#DFEEFF 100%);border:1px solid #C5DFFB;box-shadow:inset 0 1.5px 0 #FFFFFF,0 3px 0 #B3D3F7,0 5px 12px rgba(30,124,224,.14)}
+.nbtn.a:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 #B3D3F7}
+.nbtn.a svg{stroke:var(--sky1)}
+.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden;box-shadow:0 2px 5px rgba(30,124,224,.22)}
+.nbdg{position:absolute;top:2px;right:calc(50% - 19px);background:linear-gradient(180deg,#4AA6F8 0%,#1E7CE0 100%);color:var(--w);font-size:9.5px;font-weight:800;min-width:18px;height:18px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 var(--sky-d)}
+.nbdg.h{display:none}
+
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;box-shadow:0 8px 20px rgba(15,23,42,.26)}
+.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Popups (below #bhmFullLoader z-index:9999 so never overlap splash loader) */
+.ff-ov{position:fixed;inset:0;background:rgba(15,23,42,.82);backdrop-filter:blur(5px);z-index:9500;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow-y:auto}
+.ff-ov.open{display:flex}
+.ff-box{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);background:var(--w);border-radius:22px;overflow:visible;border:2px solid var(--sky2);box-shadow:0 10px 0 rgba(18,84,160,.28),0 24px 50px rgba(2,6,23,.48);margin:auto}
+.ff-close{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#334155 0%,#0F172A 100%);color:var(--w);border:2.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:21px;font-weight:800;line-height:1;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.32),0 4px 0 #020617,0 8px 18px rgba(0,0,0,.45);transition:transform .14s var(--ease-3d),box-shadow .14s ease}
+.ff-close:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 0 #020617}
+.ff-inner{border-radius:20px;overflow-y:auto;max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);background:var(--w);display:flex;flex-direction:column}
+.ff-banner{width:100%;aspect-ratio:16/9;flex-shrink:0;background:linear-gradient(135deg,var(--sky1),var(--sky2));display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--w);text-align:center;padding:14px}
+.ff-banner.has-img{padding:0}
+.ff-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.ff-body{padding:14px 18px 16px}
+.ff-top-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.ff-tag{font-size:10px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:4px 9px;border-radius:7px;border:1px solid #BFDBFE}
+.ff-tool-btn{border:1.5px solid #B5D2F5;background:linear-gradient(180deg,#FFFFFF 0%,#E3F0FF 100%);color:var(--sky1);font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;box-shadow:inset 0 1.5px 0 #FFFFFF,0 3px 0 #A7CAEF,0 4px 8px rgba(30,124,224,.12);transition:transform .13s var(--ease-3d),box-shadow .13s ease}
+.ff-tool-btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 #A7CAEF}
+.ff-tool-btn.speaking{background:linear-gradient(180deg,#52D480 0%,#2E9E55 100%);border-color:#268C4A;color:var(--w);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),0 3px 0 var(--grn-d),0 5px 12px rgba(46,158,85,.28)}
+.ff-tool-btn.speaking:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 1px 0 var(--grn-d)}
+.ff-title{font-size:17px;font-weight:800;margin-bottom:6px;line-height:1.3}
+.ff-desc{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:13px;word-break:break-word;white-space:pre-line}
+.ff-desc a{color:var(--sky1);font-weight:700;text-decoration:underline}
+.ff-btns{display:flex;flex-direction:column;gap:10px}
+.ff-cta{position:relative;overflow:hidden;display:block;width:100%;padding:12px 14px;border-radius:13px;font-size:13.5px;font-weight:800;text-align:center;background:linear-gradient(180deg,#52D480 0%,#34AE5F 58%,#28964E 100%);color:var(--w);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.46),0 5px 0 var(--grn-d),0 9px 18px rgba(46,158,85,.28);transition:transform .14s var(--ease-3d),box-shadow .14s ease,filter .14s ease}
+.ff-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.24) 45%,transparent 65%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+.ff-cta:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 1px 0 var(--grn-d),0 3px 8px rgba(46,158,85,.2)}
+.ff-cta.sec{background:linear-gradient(180deg,#52AEFF 0%,#1E7CE0 58%,#1667C0 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.48),0 5px 0 var(--sky-d),0 9px 18px rgba(30,124,224,.28)}
+.ff-cta.sec:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 1px 0 var(--sky-d),0 3px 8px rgba(30,124,224,.2)}
+@media(hover:hover){.ff-cta:hover{filter:brightness(1.04);transform:translateY(-1px)}.ff-cta:hover::after{transform:translateX(120%)}.ff-cta:active{transform:translateY(4px)}}
+.ff-foot{padding:11px 18px;background:var(--bg);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut)}
+
+/* Sync 3D close button for main.js Logo/Product modals */
+#bhmPopups .bhm-x{background:linear-gradient(180deg,#334155 0%,#0F172A 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 4px 0 #020617,0 6px 14px rgba(0,0,0,.38);transition:transform .14s var(--ease-3d),box-shadow .14s ease}
+#bhmPopups .bhm-x:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #020617}
+</style>
+</head>
+<body data-page="home">
+<header class="hd"><div class="hdi">
+  <div class="br">
+    <div class="bl">
+      <div class="logo" onclick="BHM.openLogo(event)" role="button" tabindex="0" aria-label="View Logo">
+        <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo"/>
+      </div>
+      <a href="index.html">
+        <div class="bt">Baharagora Market</div>
+        <div class="bsub">BG Market is now online live</div>
+      </a>
+    </div>
+    <a class="abtn mo" id="mAuth" href="login.html"><span class="utxt" id="mAuthTxt">Login</span></a>
+  </div>
+  <div class="sb">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/>
+    <button type="button" class="clr" id="clrBtn" aria-label="Clear search">X</button>
+  </div>
+  <div class="do"><a class="abtn" id="dAuth" href="login.html"><span class="utxt" id="dAuthTxt">Login to Purchase</span></a></div>
+</div></header>
+
+<main class="ct">
+  <div class="inst-card" id="installBanner">
+    <div class="inst-l">
+      <div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
+      <div>
+        <div style="font-size:13px;font-weight:800">Baharagora Market App</div>
+        <div style="font-size:11px;color:var(--mut)">Install on Home Screen</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:7px;align-items:center">
+      <button type="button" class="inst-btn" id="instActionBtn">Install App</button>
+      <button type="button" class="inst-x" id="instCloseBtn" aria-label="Dismiss install banner">×</button>
+    </div>
+  </div>
+
+  <div class="bw" id="bannerWrap">
+    <div class="btr" id="bTrk"></div>
+    <button type="button" class="ban-arrow prev" id="bPrev" aria-label="Previous Banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="ban-arrow next" id="bNext" aria-label="Next Banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="dots" id="bDots"></div>
+  </div>
+
+  <div class="cats" id="catBar">
+    <button type="button" class="pill a" data-c="All">All</button>
+    <button type="button" class="pill" data-c="Grocery">Grocery</button>
+    <button type="button" class="pill" data-c="Restaurant">Hotel &amp; Restaurant</button>
+    <button type="button" class="pill" data-c="Bakery">Bakery</button>
+    <button type="button" class="pill" data-c="Beverages">Water &amp; Drinks</button>
+    <button type="button" class="pill" data-c="Pharmacy">Medical</button>
+    <button type="button" class="pill" data-c="Fresh">Fresh</button>
+    <button type="button" class="pill" data-c="Electronics">Electronics</button>
+  </div>
+
+  <div class="psec" id="pSec">
+    <div class="shd"><h2 class="stt">Matching Products</h2><span class="scnt" id="pCnt">0</span></div>
+    <div class="pgrid" id="pGrid"></div>
+  </div>
+
+  <div class="shd"><h2 class="stt" id="sSecTitle">Popular Stores in Baharagora</h2><a href="stores.html" class="vall-link">All Stores</a></div>
+  <div class="sg4" id="sGrid"></div>
+  <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
+
+  <section class="seo-box">
+    <h1>Baharagora Market — Online Local Shopping in Baharagora, Jharkhand</h1>
+    <p><strong>Baharagora Market (BG Market)</strong> Baharagora, East Singhbhum, Jharkhand (PIN 832101) ka apna hyperlocal online delivery platform hai. Yahan aap Main Market, Patpur Road, Station Road aur aas-paas ki local dukaanon se grocery, kirana, fresh fruits, vegetables, bakery, hotel food, beverages, medical aur daily needs online order kar sakte hain.</p>
+  </section>
+</main>
+
+<div class="ff-ov" id="iosInstallModal" style="z-index:9520">
+  <div class="ff-box">
+    <button type="button" class="ff-close" id="iosCloseBtn" aria-label="Close">×</button>
+    <div class="ff-inner">
+      <div class="ff-body" style="text-align:center">
+        <img src="https://iili.io/oIW0Ilj.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:8px;box-shadow:0 4px 12px rgba(30,124,224,.2)" alt="Logo"/>
+        <h3 class="ff-title">Install Baharagora Market</h3>
+        <p class="ff-desc" style="margin:0">Tap browser <strong>Menu (⋮)</strong> or <strong>Share</strong> and select <strong>"Add to Home screen"</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ff-ov" id="ytPopupModal" style="z-index:9510">
+  <div class="ff-box" id="ytPopupBox" style="max-width:420px;background:#0F172A;border-color:#38BDF8">
+    <button type="button" class="ff-close" id="ytCloseBtn" aria-label="Close">×</button>
+    <div class="ff-inner" style="background:#000">
+      <div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div>
+      <div style="padding:10px 14px;background:#1E293B;color:#FFF;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700">
+        <input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#4AA6F8"/>
+        <label for="ytDontShowChk" style="cursor:pointer">Don't show for today</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ff-ov" id="ffPopupModal" style="z-index:9500">
+  <div class="ff-box">
+    <button type="button" class="ff-close" id="ffCloseBtn" aria-label="Close">×</button>
+    <div class="ff-inner">
+      <div class="ff-banner" id="ffPopBanner"></div>
+      <div class="ff-body">
+        <div class="ff-top-tools">
+          <span class="ff-tag" id="ffPopTag"></span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="ff-tool-btn" id="ffPopSpeakBtn">सुनें</button>
+            <button type="button" class="ff-tool-btn" id="ffPopLangBtn">English</button>
+          </div>
+        </div>
+        <h3 class="ff-title" id="ffPopTitle"></h3>
+        <p class="ff-desc" id="ffPopDesc"></p>
+        <div class="ff-btns" id="ffPopBtns"></div>
+      </div>
+      <div class="ff-foot">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="ffDontShowChk"/>
+          <span id="ffDontShowTxt">आज फिर न दिखाएं</span>
+        </label>
+        <span id="ffPopCounter">1 / 1</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<nav class="bnav"><div class="bni">
+  <a class="nbtn a" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
+  <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
+  <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Orders</span></a>
+  <a class="nbtn" href="cart.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
+  <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+</div></nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="main.js?v=10"></script>
+<script>
+(function(){
+  const HOME_CFG_TTL = 10 * 60 * 1000;
+  const MAX_SEARCH_PRODUCTS = 60;
+  const CAT_LABELS = {
+    All: "Popular Stores in Baharagora",
+    Grocery: "Grocery Stores in Baharagora",
+    Restaurant: "Hotels & Restaurants in Baharagora",
+    Bakery: "Bakery Stores in Baharagora",
+    Beverages: "Water & Drinks in Baharagora",
+    Pharmacy: "Medical Stores in Baharagora",
+    Fresh: "Fresh Stores in Baharagora",
+    Electronics: "Electronics Stores in Baharagora"
+  };
+
+  const $ = id => document.getElementById(id);
+  const lsGet = (k, fb = null) => { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const ssGet = (k, fb = null) => { try { const v = sessionStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } };
+  const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+
+  const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const waitAfterLoader = () => (window.BHM && typeof BHM.getRemainingLoaderMs === "function") ? (BHM.getRemainingLoaderMs() + 100) : 1100;
+
+  function safeHref(raw, fallback = "") {
+    const s = String(raw || "").trim();
+    if (!s) return fallback;
+    if (/^(javascript|data|vbscript):/i.test(s)) return fallback;
+    if (/^(https?:\/\/|tel:|mailto:|\/|\.{1,2}\/|#)/i.test(s)) return s;
+    if (/^[a-z0-9_-]+\.html?(\?.*|#.*)?$/i.test(s)) return s;
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(?:[/?#][^\s<]*)?$/i.test(s)) return "https://" + s;
+    return fallback;
+  }
+
+  function isExternalUrl(url) {
+    return /^https?:\/\//i.test(url) && !url.startsWith(location.origin);
+  }
+
+  function linkify(text) {
+    const raw = String(text || "");
+    const re = /(https?:\/\/[^\s<]+|(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\.(?:com|in|org|net|co\.in|io|app|me|shop|store)(?:[/?#][^\s<]*)?)/gi;
+    let out = "", last = 0, m;
+    while ((m = re.exec(raw)) !== null) {
+      out += esc(raw.slice(last, m.index));
+      let clean = m[0], trail = "";
+      const tr = clean.match(/[.,;:!?)]+$/);
+      if (tr) { trail = tr[0]; clean = clean.slice(0, -trail.length); }
+      const href = safeHref(clean, "");
+      if (href) {
+        const ext = isExternalUrl(href);
+        out += `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(clean)}</a>${esc(trail)}`;
+      } else {
+        out += esc(m[0]);
+      }
+      last = re.lastIndex;
+    }
+    out += esc(raw.slice(last));
+    return out;
+  }
+
+  function stripUrlsForSpeech(text) {
+    return String(text || "")
+      .replace(/https?:\/\/\S+/gi, "")
+      .replace(/(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\.(?:com|in|org|net|co\.in|io|app|me|shop|store)(?:[/?#]\S*)?/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function getHiddenMap() {
+    const tk = todayKey();
+    let raw = {};
+    try { raw = JSON.parse(lsGet("bhm_hidden_popups", "{}") || "{}"); } catch (e) { raw = {}; }
+    const clean = {};
+    let dirty = false;
+    if (raw && typeof raw === "object") {
+      for (const [k, v] of Object.entries(raw)) {
+        if (v === tk) clean[k] = v;
+        else dirty = true;
+      }
+    }
+    if (dirty) lsSet("bhm_hidden_popups", JSON.stringify(clean));
+    return clean;
+  }
+
+  function popupKey(p, idx) {
+    if (p && p.id !== undefined && p.id !== null && String(p.id).trim() !== "") {
+      return String(p.id).trim();
+    }
+    const seed = `${(p && (p.title || p.titleHi)) || ""}|${(p && (p.image || p.body || p.bodyHi)) || ""}|${idx}`;
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) h = ((h << 5) - h + seed.charCodeAt(i)) | 0;
+    return "auto_" + Math.abs(h).toString(36);
+  }
+
+  function getYouTubeVideoId(url) {
+    if (!url) return "";
+    const s = String(url).trim();
+    const m = s.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return m ? m[1] : (/^[a-zA-Z0-9_-]{11}$/.test(s) ? s : "");
+  }
+
+  /* Elements */
+  const installBanner = $("installBanner");
+  const instActionBtn = $("instActionBtn");
+  const instCloseBtn = $("instCloseBtn");
+  const iosInstallModal = $("iosInstallModal");
+  const iosCloseBtn = $("iosCloseBtn");
+  const bannerWrap = $("bannerWrap");
+  const bTrk = $("bTrk");
+  const bPrev = $("bPrev");
+  const bNext = $("bNext");
+  const bDots = $("bDots");
+  const qInp = $("qInp");
+  const clrBtn = $("clrBtn");
+  const catBar = $("catBar");
+  const pSec = $("pSec");
+  const pCnt = $("pCnt");
+  const pGrid = $("pGrid");
+  const sSecTitle = $("sSecTitle");
+  const sGrid = $("sGrid");
+  const empBox = $("empBox");
+  const ytPopupModal = $("ytPopupModal");
+  const ytPopupBox = $("ytPopupBox");
+  const ytFrameBox = $("ytFrameBox");
+  const ytDontShowChk = $("ytDontShowChk");
+  const ytCloseBtn = $("ytCloseBtn");
+  const ffPopupModal = $("ffPopupModal");
+  const ffPopBanner = $("ffPopBanner");
+  const ffPopTag = $("ffPopTag");
+  const ffPopSpeakBtn = $("ffPopSpeakBtn");
+  const ffPopLangBtn = $("ffPopLangBtn");
+  const ffPopTitle = $("ffPopTitle");
+  const ffPopDesc = $("ffPopDesc");
+  const ffPopBtns = $("ffPopBtns");
+  const ffDontShowChk = $("ffDontShowChk");
+  const ffDontShowTxt = $("ffDontShowTxt");
+  const ffPopCounter = $("ffPopCounter");
+  const ffCloseBtn = $("ffCloseBtn");
+
+  /* PWA Install */
+  let deferredPrompt = null;
+  const isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (!isStandalone && ssGet("bhm_inst_dismissed") !== "1") installBanner.classList.add("v");
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone && ssGet("bhm_inst_dismissed") !== "1") installBanner.classList.add("v");
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installBanner.classList.remove("v");
+  });
+  instActionBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (e) {}
+      deferredPrompt = null;
+      installBanner.classList.remove("v");
+    } else {
+      iosInstallModal.classList.add("open");
+    }
+  });
+  instCloseBtn.addEventListener("click", () => {
+    installBanner.classList.remove("v");
+    ssSet("bhm_inst_dismissed", "1");
+  });
+  iosCloseBtn.addEventListener("click", () => iosInstallModal.classList.remove("open"));
+  iosInstallModal.addEventListener("click", e => { if (e.target === iosInstallModal) iosInstallModal.classList.remove("open"); });
+
+  /* State */
+  let cat = "All", q = "", sl = 0, slideCount = 0, bannerTimer = null;
+  let popLang = lsGet("bhm_pop_lang", "hi") || "hi";
+  let adminHomeCfg = { banners: [], popularStoreIds: [], popups: [], ytVideoUrl: "", ytVideoRatio: "16/9" };
+  try {
+    const c = lsGet("bhm_home_cfg");
+    if (c) adminHomeCfg = { ...adminHomeCfg, ...JSON.parse(c) };
+  } catch (e) {}
+
+  /* Popup queue state (sequential: notices first, then YouTube) */
+  let popupQueue = [], popupIndex = 0, popupFlowTimer = null;
+  let popupsActive = false, ytOpenNow = false, ytPopupShown = false;
+  const seenPopupKeys = new Set();
+
+  /* Header Avatar (no flicker on search/filter) */
+  let lastAvatarSrc = "__init__";
+  function applyAvatar(u) {
+    const bu = (window.BHM && BHM.user) || null;
+    const photo = String((u && u.photoURL) || (bu && bu.photo) || "").trim();
+    const ok = Boolean(u || (bu && bu.uid));
+    const nm = String((bu && bu.name) || (u && u.displayName) || "").trim();
+    const first = nm ? nm.split(/\s+/)[0] : "Account";
+    const mAuth = $("mAuth"), mAuthTxt = $("mAuthTxt");
+    const dAuth = $("dAuth"), dAuthTxt = $("dAuthTxt");
+    if (mAuth && mAuthTxt) {
+      mAuth.classList.toggle("in", ok);
+      mAuth.href = ok ? "profile.html" : "login.html";
+      mAuthTxt.textContent = ok ? first : "Login";
+    }
+    if (dAuth && dAuthTxt) {
+      dAuth.classList.toggle("in", ok);
+      dAuth.href = ok ? "profile.html" : "login.html";
+      dAuthTxt.textContent = ok ? (first + " • Account") : "Login to Purchase";
+    }
+    const desired = ok ? photo : "";
+    if (desired === lastAvatarSrc) return;
+    lastAvatarSrc = desired;
+    [mAuth, dAuth].forEach(el => {
+      if (!el) return;
+      const old = el.querySelector(".uavt");
+      if (old) old.remove();
+      if (ok && photo) {
+        const img = document.createElement("img");
+        img.className = "uavt";
+        img.src = photo;
+        img.alt = first;
+        img.referrerPolicy = "no-referrer";
+        img.onerror = function() { this.remove(); };
+        el.insertBefore(img, el.firstChild);
+      }
+    });
+  }
+  applyAvatar(null);
+  if (typeof firebase !== "undefined" && typeof firebase.auth === "function") {
+    firebase.auth().onAuthStateChanged(u => applyAvatar(u));
+  }
+
+  /* Banner Slider (arrows + dots + touch swipe + visibility pause) */
+  function isAnyPopupOpen() {
+    return popupsActive || ytOpenNow || iosInstallModal.classList.contains("open");
+  }
+  function stopBannerTimer() {
+    if (bannerTimer) { clearInterval(bannerTimer); bannerTimer = null; }
+  }
+  function resetBannerTimer() {
+    stopBannerTimer();
+    if (slideCount > 1 && !document.hidden && !isAnyPopupOpen()) {
+      bannerTimer = setInterval(() => goSl(sl + 1, false), 5000);
+    }
+  }
+  function goSl(i, manual = true) {
+    if (!slideCount) return;
+    sl = ((i % slideCount) + slideCount) % slideCount;
+    bTrk.style.transform = `translateX(-${sl * 100}%)`;
+    bDots.querySelectorAll(".dot").forEach((d, x) => d.classList.toggle("a", x === sl));
+    if (manual) resetBannerTimer();
+  }
+  bPrev.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); goSl(sl - 1, true); });
+  bNext.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); goSl(sl + 1, true); });
+  bDots.addEventListener("click", e => {
+    const dot = e.target.closest(".dot");
+    if (!dot) return;
+    e.preventDefault(); e.stopPropagation();
+    goSl(Number(dot.dataset.idx || 0), true);
+  });
+
+  let touchStartX = 0, touchStartY = 0;
+  bannerWrap.addEventListener("touchstart", e => {
+    if (slideCount <= 1 || !e.touches || !e.touches[0]) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    stopBannerTimer();
+  }, { passive: true });
+  bannerWrap.addEventListener("touchend", e => {
+    if (slideCount <= 1 || !e.changedTouches || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      goSl(dx < 0 ? sl + 1 : sl - 1, true);
+    } else {
+      resetBannerTimer();
+    }
+  }, { passive: true });
+
+  function renderBanners() {
+    const list = (adminHomeCfg.banners || []).filter(b => b && b.image);
+    if (!list.length) {
+      bannerWrap.classList.remove("v");
+      bPrev.classList.remove("v");
+      bNext.classList.remove("v");
+      slideCount = 0;
+      stopBannerTimer();
+      return;
+    }
+    bannerWrap.classList.add("v");
+    slideCount = list.length;
+    if (sl >= slideCount) sl = 0;
+    bTrk.innerHTML = list.map(b => {
+      const href = safeHref(b.link, "stores.html");
+      const ext = isExternalUrl(href);
+      const ov = (b.tag || b.title || b.sub)
+        ? `<div class="bsl-ov">${b.tag ? `<span class="btag">${esc(b.tag)}</span>` : ""}${b.title ? `<h2 class="btt">${esc(b.title)}</h2>` : ""}${b.sub ? `<p class="bdsc">${esc(b.sub)}</p>` : ""}</div>`
+        : "";
+      return `<a class="bsl" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}><img class="bg-img" src="${esc(b.image)}" alt="${esc(b.title || "Baharagora Market Banner")}" onerror="this.style.display='none'"/>${ov}</a>`;
+    }).join("");
+    bTrk.style.transform = `translateX(-${sl * 100}%)`;
+    bDots.innerHTML = list.length > 1
+      ? list.map((_, i) => `<button type="button" class="dot ${i === sl ? "a" : ""}" data-idx="${i}" aria-label="Banner ${i + 1}"></button>`).join("")
+      : "";
+    bPrev.classList.toggle("v", list.length > 1);
+    bNext.classList.toggle("v", list.length > 1);
+    resetBannerTimer();
+  }
+
+  /* Speech Synthesis */
+  function stopPopSpeech() {
+    if ("speechSynthesis" in window) {
+      try { speechSynthesis.cancel(); } catch (e) {}
+    }
+    ffPopSpeakBtn.classList.remove("speaking");
+    ffPopSpeakBtn.textContent = popLang === "hi" ? "सुनें" : "Listen";
+  }
+  function speakCurrentPopup() {
+    if (!("speechSynthesis" in window)) return;
+    if (speechSynthesis.speaking) { stopPopSpeech(); return; }
+    const p = popupQueue[popupIndex];
+    if (!p) return;
+    const hi = popLang === "hi";
+    const titlePart = String((hi ? (p.titleHi || p.title) : (p.title || p.titleHi)) || "").trim();
+    const bodyPart = String((hi ? (p.bodyHi || p.body) : (p.body || p.bodyHi)) || "").trim();
+    const spoken = stripUrlsForSpeech([titlePart, bodyPart].filter(Boolean).join(". "));
+    if (!spoken) return;
+    const u = new SpeechSynthesisUtterance(spoken);
+    u.lang = hi ? "hi-IN" : "en-IN";
+    u.rate = 0.95;
+    u.onstart = () => {
+      ffPopSpeakBtn.classList.add("speaking");
+      ffPopSpeakBtn.textContent = hi ? "रोकें" : "Stop";
+    };
+    u.onend = u.onerror = stopPopSpeech;
+    speechSynthesis.speak(u);
+  }
+  function togglePopupLang() {
+    stopPopSpeech();
+    popLang = popLang === "hi" ? "en" : "hi";
+    lsSet("bhm_pop_lang", popLang);
+    showPopup();
+  }
+
+  /* YouTube Popup */
+  function maybeShowYtPopup() {
+    if (ytPopupShown || ytOpenNow || popupsActive) return;
+    const id = getYouTubeVideoId(adminHomeCfg.ytVideoUrl);
+    if (!id || lsGet("bhm_yt_hide_" + id) === todayKey()) return;
+    ytPopupShown = true;
+    ytOpenNow = true;
+    stopBannerTimer();
+    const isShort = adminHomeCfg.ytVideoRatio === "9/16";
+    ytPopupBox.style.maxWidth = isShort ? "min(300px, calc((100dvh - 120px) * 9 / 16))" : "420px";
+    ytFrameBox.style.aspectRatio = isShort ? "9/16" : "16/9";
+    ytFrameBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    ytDontShowChk.checked = false;
+    ytPopupModal.dataset.vid = id;
+    ytPopupModal.classList.add("open");
+  }
+  function closeYtPopup() {
+    const id = ytPopupModal.dataset.vid;
+    if (id && ytDontShowChk.checked) lsSet("bhm_yt_hide_" + id, todayKey());
+    ytFrameBox.innerHTML = "";
+    ytPopupModal.classList.remove("open");
+    ytOpenNow = false;
+    resetBannerTimer();
+  }
+
+  /* Notice Popup Queue */
+  function getEligiblePopups() {
+    const raw = Array.isArray(adminHomeCfg.popups) ? adminHomeCfg.popups : [];
+    const hidden = getHiddenMap();
+    return raw
+      .map((p, i) => ({ ...p, _key: popupKey(p, i) }))
+      .filter(p => p && p.active !== false && hidden[p._key] !== todayKey() && !seenPopupKeys.has(p._key));
+  }
+
+  function showPopup() {
+    stopPopSpeech();
+    if (popupIndex >= popupQueue.length) {
+      ffPopupModal.classList.remove("open");
+      popupsActive = false;
+      resetBannerTimer();
+      setTimeout(maybeShowYtPopup, 260);
+      return;
+    }
+    const p = popupQueue[popupIndex];
+    seenPopupKeys.add(p._key);
+    const hi = popLang === "hi";
+    const tt = String((hi ? (p.titleHi || p.title) : (p.title || p.titleHi)) || "").trim();
+    const bd = String((hi ? (p.bodyHi || p.body) : (p.body || p.bodyHi)) || "").trim();
+    const tagTxt = String((hi ? (p.tagHi || p.tag) : (p.tag || p.tagHi)) || "").trim();
+
+    ffPopLangBtn.textContent = hi ? "English" : "हिंदी";
+    ffDontShowTxt.textContent = hi ? "आज फिर न दिखाएं" : "Don't show for today";
+
+    if (p.image) {
+      ffPopBanner.classList.add("has-img");
+      ffPopBanner.innerHTML = `<img src="${esc(p.image)}" alt="${esc(tt || "Notice")}" onerror="this.parentNode.classList.remove('has-img');this.outerHTML='<div style=\\'font-size:18px;font-weight:800;padding:14px\\'>${esc(tt || "Baharagora Market")}</div>'"/>`;
+    } else {
+      ffPopBanner.classList.remove("has-img");
+      ffPopBanner.innerHTML = `<div style="font-size:18px;font-weight:800">${esc(tt || "Baharagora Market")}</div>`;
+    }
+
+    ffPopTag.textContent = tagTxt;
+    ffPopTag.style.display = tagTxt ? "inline-block" : "none";
+    ffPopTitle.textContent = tt;
+    ffPopTitle.style.display = tt ? "block" : "none";
+    ffPopDesc.innerHTML = linkify(bd);
+    ffPopDesc.style.display = bd ? "block" : "none";
+
+    const rawBtns = Array.isArray(p.buttons) && p.buttons.length
+      ? p.buttons
+      : [
+          ...(p.btn1Url ? [{ text: p.btn1Text, textHi: p.btn1TextHi, url: p.btn1Url }] : []),
+          ...(p.btn2Url ? [{ text: p.btn2Text, textHi: p.btn2TextHi, url: p.btn2Url }] : [])
+        ];
+    const validBtns = rawBtns.map(b => {
+      if (!b) return null;
+      const href = safeHref(b.url, "");
+      const label = String((hi ? (b.textHi || b.text) : (b.text || b.textHi)) || "").trim();
+      if (!href || !label) return null;
+      return { href, label, ext: isExternalUrl(href) };
+    }).filter(Boolean);
+
+    ffPopBtns.style.display = validBtns.length ? "flex" : "none";
+    ffPopBtns.innerHTML = validBtns.map((b, i) =>
+      `<a class="ff-cta ${i % 2 ? "sec" : ""}" href="${esc(b.href)}"${b.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(b.label)}</a>`
+    ).join("");
+
+    ffDontShowChk.checked = false;
+    ffPopCounter.textContent = `${popupIndex + 1} / ${popupQueue.length}`;
+    ffPopSpeakBtn.style.display = stripUrlsForSpeech([tt, bd].filter(Boolean).join(" ")) ? "inline-block" : "none";
+    stopBannerTimer();
+    ffPopupModal.classList.add("open");
+  }
+
+  function closeCurrentPopup() {
+    stopPopSpeech();
+    const p = popupQueue[popupIndex];
+    if (p && ffDontShowChk.checked) {
+      const m = getHiddenMap();
+      m[p._key] = todayKey();
+      lsSet("bhm_hidden_popups", JSON.stringify(m));
+    }
+    popupIndex++;
+    showPopup();
+  }
+
+  function schedulePopupFlow(isFreshUpdate = false) {
+    if (popupsActive || ytOpenNow) return;
+    if (isFreshUpdate && popupFlowTimer) {
+      clearTimeout(popupFlowTimer);
+      popupFlowTimer = null;
+    }
+    const waitRun = () => {
+      const ldr = $("bhmFullLoader");
+      if (ldr && !ldr.classList.contains("hide")) {
+        popupFlowTimer = setTimeout(waitRun, 180);
+        return;
+      }
+      popupFlowTimer = null;
+      if (popupsActive || ytOpenNow) return;
+      const elg = getEligiblePopups();
+      if (elg.length) {
+        popupQueue = elg;
+        popupIndex = 0;
+        popupsActive = true;
+        showPopup();
+        return;
+      }
+      maybeShowYtPopup();
+    };
+    popupFlowTimer = setTimeout(waitRun, isFreshUpdate ? 120 : waitAfterLoader());
+  }
+
+  ffPopSpeakBtn.addEventListener("click", speakCurrentPopup);
+  ffPopLangBtn.addEventListener("click", togglePopupLang);
+  ffCloseBtn.addEventListener("click", closeCurrentPopup);
+  ytCloseBtn.addEventListener("click", closeYtPopup);
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (iosInstallModal.classList.contains("open")) iosInstallModal.classList.remove("open");
+    else if (ytOpenNow) closeYtPopup();
+    else if (popupsActive) closeCurrentPopup();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopBannerTimer();
+      stopPopSpeech();
+    } else {
+      resetBannerTimer();
+    }
+  });
+  window.addEventListener("pagehide", stopPopSpeech);
+
+  function applyHomeConfig(isFreshUpdate = false) {
+    renderBanners();
+    schedulePopupFlow(isFreshUpdate);
+    if (window.onPageRender) window.onPageRender();
+  }
+
+  /* Instant cache render + 10-min Firestore .get() (0 writes, seals missing-doc leak) */
+  applyHomeConfig(false);
+  (function loadHomeConfigCached() {
+    if (typeof firebase === "undefined" || typeof firebase.firestore !== "function") return;
+    const ts = Number(lsGet("bhm_home_cfg_ts", "0") || 0);
+    const hasCache = lsGet("bhm_home_cfg") !== null;
+    if (hasCache && ts > 0 && (Date.now() - ts) < HOME_CFG_TTL) return;
+    firebase.firestore().collection("settings").doc("homeConfig").get().then(doc => {
+      const d = doc.exists ? (doc.data() || {}) : {};
+      adminHomeCfg = {
+        banners: Array.isArray(d.banners) ? d.banners : [],
+        popularStoreIds: Array.isArray(d.popularStoreIds) ? d.popularStoreIds : [],
+        popups: Array.isArray(d.popups) ? d.popups : [],
+        ytVideoUrl: d.ytVideoUrl || "",
+        ytVideoRatio: d.ytVideoRatio || "16/9"
+      };
+      lsSet("bhm_home_cfg", JSON.stringify(adminHomeCfg));
+      lsSet("bhm_home_cfg_ts", String(Date.now()));
+      applyHomeConfig(true);
+    }).catch(() => {});
+  })();
+
+  /* Search & Category Filter */
+  qInp.addEventListener("input", e => {
+    q = e.target.value;
+    clrBtn.classList.toggle("v", q.length > 0);
+    window.onPageRender();
+  });
+  clrBtn.addEventListener("click", () => {
+    q = "";
+    qInp.value = "";
+    clrBtn.classList.remove("v");
+    qInp.focus();
+    window.onPageRender();
+  });
+  catBar.addEventListener("click", e => {
+    const b = e.target.closest(".pill");
+    if (!b) return;
+    catBar.querySelectorAll(".pill").forEach(x => x.classList.remove("a"));
+    b.classList.add("a");
+    cat = b.dataset.c || "All";
+    window.onPageRender();
+  });
+
+  window.onPageRender = function() {
+    const curUser = (typeof firebase !== "undefined" && typeof firebase.auth === "function")
+      ? firebase.auth().currentUser
+      : null;
+    applyAvatar(curUser);
+
+    const active = ((window.BHM && Array.isArray(BHM.stores)) ? BHM.stores : []).filter(s => !s.isSuspended);
+    const ql = q.trim().toLowerCase();
+
+    if (ql) {
+      const m = [];
+      active.forEach(s => {
+        (s.products || []).forEach(p => {
+          const pName = (p.name || "").toLowerCase();
+          const pCat = (p.category || p.cat || "").toLowerCase();
+          const pUnit = (p.unit || "").toLowerCase();
+          if (pName.includes(ql) || pCat.includes(ql) || pUnit.includes(ql)) {
+            m.push({ ...p, sn: s.name, sid: s.id });
+          }
+        });
+      });
+      pSec.classList.toggle("v", m.length > 0);
+      const shown = m.slice(0, MAX_SEARCH_PRODUCTS);
+      pCnt.textContent = m.length > MAX_SEARCH_PRODUCTS ? `${shown.length} of ${m.length} items` : `${m.length} ${m.length === 1 ? "item" : "items"}`;
+      pGrid.innerHTML = shown.map(p => BHM.cardHTML(p, true)).join("");
+      sSecTitle.textContent = "Matching Stores";
+    } else {
+      pSec.classList.remove("v");
+      sSecTitle.textContent = CAT_LABELS[cat] || `${cat} Stores in Baharagora`;
+    }
+
+    const popIds = adminHomeCfg.popularStoreIds || [];
+    let fl = (cat === "All" && !ql && popIds.length)
+      ? popIds.map(id => active.find(s => s.id === id || s.uid === id)).filter(Boolean)
+      : active.filter(s =>
+          (cat === "All" || s.category === cat) &&
+          (!ql || (s.name || "").toLowerCase().includes(ql) || (s.products || []).some(p => (p.name || "").toLowerCase().includes(ql)))
+        );
+    if (!fl.length && cat === "All" && !ql) fl = active;
+
+    empBox.classList.toggle("v", fl.length === 0 && !pSec.classList.contains("v"));
+    sGrid.innerHTML = fl.map(s => `<a class="stile" href="store.html?id=${encodeURIComponent(s.id)}"><div class="spic" style="background:${esc(s.bg || "#1E7CE0")}">${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>` : ""}<div style="display:${s.logo ? "none" : "flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg || ""}</div></div><div class="sbod"><h3 class="snm">${esc(s.name)}</h3><span class="stm">${esc(s.time || "45 mins")}</span></div></a>`).join("");
+  };
+})();
+</script>
+</body>
+</html>
